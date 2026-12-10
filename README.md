@@ -67,3 +67,24 @@ streamlit run app.py
 (Opcional) Para ejecutar una prueba rápida por línea de comandos sin interfaz gráfica:
 
 python -m src.phishing_analyzer
+
+
+Despliegue y uso local:
+
+1. Clonar el repositorio
+git clone git@github.com:keeviin-Sec/ai-phishing-pipeline.git
+cd ai-phishing-pipeline
+
+2. Crear y activar entorno virtual
+python3 -m venv venv
+source venv/bin/activate
+
+3. Instalar dependencias
+pip install -r requirements.txt
+
+4. Configurar claves de API (Gemini y VirusTotal)
+cp .env.example .env
+# Edita .env con tus claves reales
+
+5. Ejecutar la interfaz web de análisis
+streamlit run app.py
