@@ -1,0 +1,19 @@
+From: "Soporte Seguridad Santander" <notificaciones@santander-alertas-seguridad.com>
+Reply-To: <captura.datos2026@gmail.com>
+Return-Path: <bounce@mailer-desconocido.xyz>
+To: usuario@empresa.com
+Subject: URGENTE: Su cuenta empresarial ha sido suspendida temporalmente
+Date: Thu, 10 Dec 2026 02:30:00 -0600
+Authentication-Results: mx.empresa.com; spf=fail (sender IP is 185.220.101.4); dkim=none; dmarc=fail
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+
+<html>
+<body>
+<p>Estimado cliente,</p>
+<p>Hemos detectado un acceso inusual desde un dispositivo no reconocido en su banca empresarial. Por su seguridad, sus transferencias han sido bloqueadas.</p>
+<p>Dispone de <strong>2 horas</strong> para verificar su identidad o su cuenta sera cancelada permanentemente:</p>
+<p><a href="http://testsafebrowsing.appspot.com/s/phishing.html">Verificar Cuenta Ahora</a></p>
+<p>Atentamente,<br>Departamento de Prevencion de Fraudes</p>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "AI Anti-Phishing Pipeline (VirusTotal + LLM)",
+  "nodes": [
+    {
+      "parameters": { "path": "phishing-triage", "httpMethod": "POST" },
+      "name": "Webhook Correo Sospechoso",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "=https://www.virustotal.com/api/v3/urls/{{ $json.url_base64 }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "name": "VirusTotal URL Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "prompt": "=Analiza encabezados SPF/DKIM/DMARC, texto del correo y reputación de VirusTotal para emitir veredicto de Phishing: {{ JSON.stringify($json) }}"
+      },
+      "name": "AI Phishing Verdict",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Correo Sospechoso": { "main": [[{ "node": "VirusTotal URL Check", "type": "main", "index": 0 }]] },
+    "VirusTotal URL Check": { "main": [[{ "node": "AI Phishing Verdict", "type": "main", "index": 0 }]] }
+  }
+}
