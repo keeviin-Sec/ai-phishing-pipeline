@@ -84,7 +84,8 @@ pip install -r requirements.txt
 
 4. Configurar claves de API (Gemini y VirusTotal)
 cp .env.example .env
-# Edita .env con tus claves reales
+
+recuerda editar .env con tus claves api correctas 
 
 5. Ejecutar la interfaz web de análisis
 streamlit run app.py
